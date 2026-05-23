@@ -1,0 +1,37 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
+import LoginPage from '../pages/LoginPage';
+import RegisterPage from '../pages/RegisterPage';
+import HomePage from '../pages/HomePage';
+import SearchPage from '../pages/SearchPage';
+import FilterPage from '../pages/FilterPage';
+import ProfilePage from '../pages/ProfilePage';
+import MovieDetailPage from '../pages/MovieDetailPage';
+
+// Admin
+import AdminLayout from '../components/admin/AdminLayout';
+import AdminDashboard from '../pages/admin/AdminDashboard';
+import AdminUsers from '../pages/admin/AdminUsers';
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/search" element={<SearchPage />} />
+      <Route path="/filter" element={<FilterPage />} />
+      <Route path="/profile" element={<ProfilePage />} />
+      <Route path="/movie/:id" element={<MovieDetailPage />} />
+      
+      {/* Admin Routes */}
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<Navigate to="/admin/dashboard" replace />} />
+        <Route path="dashboard" element={<AdminDashboard />} />
+        <Route path="users" element={<AdminUsers />} />
+      </Route>
+
+      <Route path="/" element={<HomePage />} /> 
+    </Routes>
+  );
+};
+
+export default AppRoutes;
